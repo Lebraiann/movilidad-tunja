@@ -1,0 +1,39 @@
+name: movilidad-tunja
+
+# Los puertos se publican solo en 127.0.0.1: no quedan expuestos a la red local.
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Falta en .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Falta en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta en .env}
+    ports:
+      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      # Por TCP: durante la inicialización el servidor temporal solo escucha en el socket.
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Falta en .env}
+    # Sin persistencia: solo guarda datos efímeros (rate limiting, reportes con TTL).
+    command: ['sh', '-c', 'exec redis-server --save "" --requirepass "$$REDIS_PASSWORD"']
+    ports:
+      - '127.0.0.1:${REDIS_PORT:-6379}:6379'
+    healthcheck:
+      test: ['CMD-SHELL', 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
