@@ -1,0 +1,660 @@
+[
+  {
+    "codigo": "R1",
+    "aceptada": true,
+    "desviacionPct": 12.5,
+    "coberturaPct": 87,
+    "ida": {
+      "omitidos": [
+        "Carrera 4B",
+        "Carrera 2",
+        "Carrera 2 Este",
+        "Carrera 4 Este"
+      ],
+      "sinUbicar": [
+        "Glorieta Norte",
+        "Calle 17D",
+        "Diagonal 26A"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [
+        "Carrera 4B",
+        "Calle 13",
+        "Carrera 8A"
+      ],
+      "sinUbicar": [
+        "Transversal 2A Este",
+        "Glorieta Norte"
+      ]
+    }
+  },
+  {
+    "codigo": "R2",
+    "aceptada": true,
+    "desviacionPct": -3.5,
+    "coberturaPct": 89,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Despacho Urb. Pinos de Oriente"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [
+        "Glorieta Green Hills",
+        "Carrera 6B"
+      ],
+      "sinUbicar": [
+        "Despacho Urb. Pinos de Oriente"
+      ]
+    }
+  },
+  {
+    "codigo": "R3",
+    "aceptada": true,
+    "desviacionPct": 9.1,
+    "coberturaPct": 95,
+    "ida": {
+      "omitidos": [
+        "Calle 9A"
+      ],
+      "sinUbicar": [
+        "Retorno intersección Calle 48",
+        "Glorieta Norte"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [
+        "Calle 9A"
+      ],
+      "sinUbicar": [
+        "Glorieta Norte"
+      ]
+    }
+  },
+  {
+    "codigo": "R4",
+    "aceptada": true,
+    "desviacionPct": -5.5,
+    "coberturaPct": 100,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Despacho Urb. Pinos de Oriente",
+        "Glorieta Norte",
+        "Urb. Torres del Este"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Urb. Torres del Este",
+        "Glorieta Norte",
+        "Despacho Urb. Pinos de Oriente"
+      ]
+    }
+  },
+  {
+    "codigo": "R5",
+    "aceptada": false,
+    "desviacionPct": -18.5,
+    "coberturaPct": 100,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Despacho Lote Hunza",
+        "Glorieta Norte",
+        "Calle 28A",
+        "Sector Retén Sur"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Sector Retén Sur",
+        "Glorieta Norte",
+        "Despacho Lote Hunza"
+      ]
+    }
+  },
+  {
+    "codigo": "R6",
+    "aceptada": true,
+    "desviacionPct": -12.8,
+    "coberturaPct": 90,
+    "ida": {
+      "omitidos": [
+        "Carrera 15A",
+        "Colegio Normal Femenina"
+      ],
+      "sinUbicar": [
+        "Despacho Urb. Azul y Blanco",
+        "Barrio San Rafael",
+        "Calle 50A",
+        "Glorieta Norte",
+        "Sector Retén Sur"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [
+        "Carrera 14A",
+        "Carrera 15A"
+      ],
+      "sinUbicar": [
+        "Sector Retén Sur",
+        "Glorieta Maldonado",
+        "Calle 50A",
+        "Barrio San Rafael",
+        "Despacho Urb. Azul y Blanco"
+      ]
+    }
+  },
+  {
+    "codigo": "R7",
+    "aceptada": true,
+    "desviacionPct": 13.1,
+    "coberturaPct": 82,
+    "ida": {
+      "omitidos": [
+        "Carrera 8A",
+        "Carrera 14A",
+        "Calle 47",
+        "Carrera 15A",
+        "Calle 52",
+        "Carrera 11",
+        "Calle 55A"
+      ],
+      "sinUbicar": [
+        "Despacho Urb. Pinos de Oriente",
+        "Glorieta Norte",
+        "Calle 50A",
+        "Barrio San Rafael"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [
+        "Carrera 8",
+        "Carrera 15A",
+        "Carrera 16B",
+        "Carrera 14A",
+        "Avenida Colón",
+        "Calle 1A Sur"
+      ],
+      "sinUbicar": [
+        "Semáforo Diagonal 38",
+        "Glorieta Maldonado",
+        "Despacho Urb. Pinos de Oriente"
+      ]
+    }
+  },
+  {
+    "codigo": "R8",
+    "aceptada": true,
+    "desviacionPct": -2.8,
+    "coberturaPct": 96,
+    "ida": {
+      "omitidos": [
+        "Calle 13"
+      ],
+      "sinUbicar": [
+        "Carrera 6 Este"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [
+        "Calle 22"
+      ],
+      "sinUbicar": [
+        "Glorieta Maldonado",
+        "Diagonal 26A",
+        "Calle 12E",
+        "Hospital Metropolitano de Tunja",
+        "Carrera 6 Este"
+      ]
+    }
+  },
+  {
+    "codigo": "R9",
+    "aceptada": true,
+    "desviacionPct": 2,
+    "coberturaPct": 100,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Glorieta Norte"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Glorieta Norte"
+      ]
+    }
+  },
+  {
+    "codigo": "R10",
+    "aceptada": true,
+    "desviacionPct": 10.6,
+    "coberturaPct": 100,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Despacho Lote Hunza",
+        "Glorieta Norte"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Glorieta Norte",
+        "Despacho Lote Hunza"
+      ]
+    }
+  },
+  {
+    "codigo": "R11",
+    "aceptada": true,
+    "desviacionPct": 10.1,
+    "coberturaPct": 100,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Puente Barrio Las Quintas",
+        "Urb. Torres del Este"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Urb. Torres del Este"
+      ]
+    }
+  },
+  {
+    "codigo": "R12",
+    "aceptada": true,
+    "desviacionPct": 2.6,
+    "coberturaPct": 100,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Sector Retén Sur",
+        "Glorieta Norte",
+        "Urb. Torres del Este"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Urb. Torres del Este",
+        "Sector Retén Sur"
+      ]
+    }
+  },
+  {
+    "codigo": "R13",
+    "aceptada": true,
+    "desviacionPct": -13.7,
+    "coberturaPct": 97,
+    "ida": {
+      "omitidos": [
+        "Carrera 3A"
+      ],
+      "sinUbicar": [
+        "Despacho Sector El Lago (Municipio de Cómbita)",
+        "Urb. Torres del Este"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Glorieta Norte",
+        "Urb. Torres del Este",
+        "Despacho Sector El Lago (Municipio de Cómbita)"
+      ]
+    }
+  },
+  {
+    "codigo": "R14",
+    "aceptada": false,
+    "desviacionPct": -19,
+    "coberturaPct": 76,
+    "ida": {
+      "omitidos": [
+        "Calle 55A",
+        "Calle 55A",
+        "Carrera 8",
+        "Carrera 2 Este",
+        "Calle 59",
+        "Carrera 6B"
+      ],
+      "sinUbicar": [
+        "Despacho Urb. Azul y Blanco",
+        "Intersección Avenida Norte con Carrera 2 Este"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [
+        "Carrera 8A",
+        "Avenida Universitaria",
+        "Calle 59",
+        "Carrera 2 Este",
+        "Calle 58",
+        "Calle 59"
+      ],
+      "sinUbicar": [
+        "Glorieta Norte",
+        "Intersección Calle 59 con Avenida Norte",
+        "Despacho Urb. Azul y Blanco"
+      ]
+    }
+  },
+  {
+    "codigo": "R15",
+    "aceptada": true,
+    "desviacionPct": 8.5,
+    "coberturaPct": 100,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Glorieta Norte",
+        "Urb. Torres del Este"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Urb. Torres del Este",
+        "Glorieta Norte"
+      ]
+    }
+  },
+  {
+    "codigo": "R16",
+    "aceptada": true,
+    "desviacionPct": 13.6,
+    "coberturaPct": 92,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Despacho Parque Industrial de Oriente",
+        "Retorno",
+        "Intersección Avenida Patriotas con Avenida Oriental",
+        "Calle 9C",
+        "Glorieta Maldonado",
+        "Glorieta Norte"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [
+        "Carrera 8",
+        "Hospital San Rafael"
+      ],
+      "sinUbicar": [
+        "Diagonal 59",
+        "Glorieta Norte",
+        "Glorieta Maldonado",
+        "Intercambiador Vial",
+        "Despacho Parque Industrial de Oriente"
+      ]
+    }
+  },
+  {
+    "codigo": "R17",
+    "aceptada": true,
+    "desviacionPct": 3.8,
+    "coberturaPct": 94,
+    "ida": {
+      "omitidos": [
+        "Transversal 8"
+      ],
+      "sinUbicar": [
+        "Glorieta Norte",
+        "Calle 32B"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Glorieta Norte",
+        "Intersección Avenida Norte con Carrera 2 Este",
+        "Intersección Calle 59 con Avenida Norte"
+      ]
+    }
+  },
+  {
+    "codigo": "R18",
+    "aceptada": true,
+    "desviacionPct": 5,
+    "coberturaPct": 100,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Despacho Sector El Lago (Municipio de Cómbita)",
+        "Urb. Balcones del Norte",
+        "Glorieta Norte",
+        "Intersección Carrera 7 con Avenida Oriental",
+        "Diagonal 26A"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Glorieta Norte",
+        "Urb. Balcones del Norte",
+        "Despacho Sector El Lago (Municipio de Cómbita)"
+      ]
+    }
+  },
+  {
+    "codigo": "R19",
+    "aceptada": true,
+    "desviacionPct": 8,
+    "coberturaPct": 91,
+    "ida": {
+      "omitidos": [
+        "Carrera 8A"
+      ],
+      "sinUbicar": [
+        "Vía ingreso a Tunja",
+        "Sector Retén Sur",
+        "Glorieta Norte",
+        "Urb. Torres del Este"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [
+        "Hospital San Rafael",
+        "Retorno Sector Palo Blanco, Vereda Puente de Boyacá (Municipio de Ventaquemada)"
+      ],
+      "sinUbicar": [
+        "Urb. Torres del Este",
+        "Glorieta Norte",
+        "Glorieta Maldonado",
+        "Sector Retén Sur",
+        "Vía salida de Tunja"
+      ]
+    }
+  },
+  {
+    "codigo": "R20",
+    "aceptada": true,
+    "desviacionPct": 12.2,
+    "coberturaPct": 83,
+    "ida": {
+      "omitidos": [
+        "Carrera 2"
+      ],
+      "sinUbicar": [
+        "Despacho Vereda Pirgua",
+        "Intercambiador Vial",
+        "Calle 17D",
+        "Intersección Avenida Patriotas con Avenida Oriental",
+        "Glorieta Norte",
+        "Urb. Torres del Este"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [
+        "Hospital San Rafael",
+        "Carrera 2",
+        "Carrera 2 Este",
+        "Glorieta Urb. Monseñor Baracaldo"
+      ],
+      "sinUbicar": [
+        "Urb. Torres del Este",
+        "Glorieta Norte",
+        "Glorieta Maldonado",
+        "Calle 17D",
+        "Vía costado oriental Batallón Simón Bolívar",
+        "Diagonal 26A",
+        "Intercambiador Vial",
+        "Despacho Vereda Pirgua"
+      ]
+    }
+  },
+  {
+    "codigo": "R21",
+    "aceptada": true,
+    "desviacionPct": -12.4,
+    "coberturaPct": 91,
+    "ida": {
+      "omitidos": [
+        "Carrera 4 Este",
+        "Calle 22",
+        "Hospital San Rafael"
+      ],
+      "sinUbicar": [
+        "Despacho Vereda Pirgua",
+        "Intercambiador Vial",
+        "Vía costado oriental del Batallón Simón Bolívar",
+        "Diagonal 26A",
+        "Calle 37A",
+        "Intersección Avenida Norte",
+        "Glorieta Norte",
+        "Glorieta Maldonado",
+        "Sector Retén Sur"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Sector Retén Sur",
+        "Glorieta Norte",
+        "Vía Batallón Simón Bolívar",
+        "Diagonal 26A",
+        "Retorno sector Barrio Patriotas",
+        "Intercambiador Vial",
+        "Despacho Vereda Pirgua"
+      ]
+    }
+  },
+  {
+    "codigo": "R22",
+    "aceptada": true,
+    "desviacionPct": -13.1,
+    "coberturaPct": 100,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": []
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Glorieta Maldonado",
+        "Glorieta Norte",
+        "Vía costado oriental del Batallón Simón Bolívar"
+      ]
+    }
+  },
+  {
+    "codigo": "R23",
+    "aceptada": true,
+    "desviacionPct": 4.1,
+    "coberturaPct": 100,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Despacho Lote Hunza",
+        "Glorieta Norte"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Glorieta Norte",
+        "Despacho Lote Hunza"
+      ]
+    }
+  },
+  {
+    "codigo": "R24",
+    "aceptada": false,
+    "desviacionPct": -30.1,
+    "coberturaPct": 93,
+    "ida": {
+      "omitidos": [
+        "Avenida Oriental"
+      ],
+      "sinUbicar": [
+        "Sector Retén Sur"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [
+        "Hospital San Rafael"
+      ],
+      "sinUbicar": [
+        "Glorieta Maldonado",
+        "Sector Retén Sur"
+      ]
+    }
+  },
+  {
+    "codigo": "R25",
+    "aceptada": true,
+    "desviacionPct": 0.5,
+    "coberturaPct": 100,
+    "ida": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Sector Retén Sur"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Glorieta Maldonado",
+        "Sector Retén Sur"
+      ]
+    }
+  },
+  {
+    "codigo": "R26",
+    "aceptada": true,
+    "desviacionPct": -1.2,
+    "coberturaPct": 96,
+    "ida": {
+      "omitidos": [
+        "Hospital San Rafael"
+      ],
+      "sinUbicar": [
+        "Despacho Lote Hunza",
+        "Glorieta Norte",
+        "Glorieta Maldonado",
+        "Calle 9C",
+        "Diagonal 3A"
+      ]
+    },
+    "vuelta": {
+      "omitidos": [],
+      "sinUbicar": [
+        "Intersección Avenida Oriental con Calle 15",
+        "Calle 9C",
+        "Glorieta Norte",
+        "Despacho Lote Hunza"
+      ]
+    }
+  }
+]

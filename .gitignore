@@ -11,3 +11,6 @@ coverage/
 .DS_Store
 next-env.d.ts
 apps/web/public/maplibre/
+data/osm/
+.datos/
+apps/web/public/datos/
