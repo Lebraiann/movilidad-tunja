@@ -3,8 +3,10 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Movilidad Tunja: rutas de bus en 3D',
-  description: 'Mira por dónde pasan los buses de Tunja, cada cuánto y hasta qué hora.',
+  title: 'Movilidad Tunja: cómo llegar en bus',
+  description:
+    'Planea tu viaje en bus por Tunja, mira las rutas en 3D y avisa trancones y desvíos.',
+  appleWebApp: { title: 'Movilidad', statusBarStyle: 'default' },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };

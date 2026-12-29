@@ -2,6 +2,7 @@ import {
   AttributionControl,
   LngLatBounds,
   Map as Mapa,
+  Marker,
   NavigationControl,
   setWorkerUrl,
   type GeoJSONSource,
@@ -17,7 +18,7 @@ import {
   type Coordenada,
   type Recorrido,
 } from './recorrido';
-import type { RutaVista, Sentido, Tema } from './tipos';
+import type { Marca, RutaVista, Sentido, Tema, ViajeEnMapa } from './tipos';
 
 setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
 
@@ -46,6 +47,7 @@ interface Opciones {
   alListo: () => void;
   alElegir: (codigo: string) => void;
   alBajarse: () => void;
+  alTocar: (coordenada: Coordenada) => void;
 }
 
 /** Todo lo que ocurre en el mapa. React solo le da órdenes. */
@@ -56,6 +58,9 @@ export class Escena {
   private readonly pantallaChica = matchMedia('(max-width: 767px)');
   private activa: RutaVista | null = null;
   private sentido: Sentido = 'ida';
+  private viaje: ViajeEnMapa | null = null;
+  private marcas: Marker[] = [];
+  private escogiendo = false;
   private enMovimiento: boolean;
   private aBordo = false;
   /** Cámara a bordo. Se lleva aparte porque el relieve altera la que reporta el mapa. */
@@ -74,13 +79,15 @@ export class Escena {
     this.flotas = rutas.flatMap((ruta) =>
       SENTIDOS.map((sentido) => {
         const recorrido = crearRecorrido(ruta[sentido].coordenadas);
-        const cantidad = busesEnServicio(ruta.tiempoADestinoMin, ruta.lunesASabado.frecuenciaMin);
+        const [min, max] = ruta.frecuenciaMin;
+        const { duracionMin } = ruta[sentido];
+        const cantidad = busesEnServicio(duracionMin, (min + max) / 2);
         return {
           codigo: ruta.codigo,
           sentido,
           color: ruta.color,
           recorrido,
-          velocidad: recorrido.largo / (ruta.tiempoADestinoMin * 60),
+          velocidad: recorrido.largo / (duracionMin * 60),
           avances: Array.from(
             { length: cantidad },
             (_, i) => ((i + 0.5) / cantidad) * recorrido.largo,
@@ -133,12 +140,20 @@ export class Escena {
       ),
     });
 
+    mapa.on('click', ({ lngLat }) => {
+      if (this.escogiendo) this.opciones.alTocar([lngLat.lng, lngLat.lat]);
+    });
     mapa.on('click', 'rutas', ({ features }) => {
+      if (this.escogiendo || this.viaje) return;
       const codigo: unknown = features?.[0]?.properties['codigo'];
       if (typeof codigo === 'string') this.opciones.alElegir(codigo);
     });
-    mapa.on('mouseenter', 'rutas', () => (mapa.getCanvas().style.cursor = 'pointer'));
-    mapa.on('mouseleave', 'rutas', () => (mapa.getCanvas().style.cursor = ''));
+    mapa.on('mouseenter', 'rutas', () => {
+      if (!this.escogiendo && !this.viaje) mapa.getCanvas().style.cursor = 'pointer';
+    });
+    mapa.on('mouseleave', 'rutas', () => {
+      if (!this.escogiendo) mapa.getCanvas().style.cursor = '';
+    });
     // Mover el mapa a mano equivale a bajarse del bus.
     for (const evento of ['dragstart', 'wheel', 'touchstart'] as const) {
       mapa.on(evento, () => {
@@ -180,25 +195,81 @@ export class Escena {
           ]
         : [],
     });
+    // Las calles se leen en el panel; en el mapa solo caben los lugares y los extremos.
+    const destacados = (elegido?.pasos ?? []).filter(
+      ({ esLugar }, i, pasos) => esLugar || i === 0 || i === pasos.length - 1,
+    );
     this.fuente('puntos').setData({
       type: 'FeatureCollection',
-      features: (elegido?.puntos ?? []).map(({ nombre, coordenada }) => ({
+      features: destacados.map(({ nombre, coordenada }) => ({
         type: 'Feature',
         properties: { nombre, color: activa?.color },
         geometry: { type: 'Point', coordinates: coordenada },
       })),
     });
-    this.mapa.setPaintProperty('rutas', 'line-opacity', activa ? 0.22 : 1);
-    this.mapa.setPaintProperty('rutas-borde', 'line-opacity', activa ? 0.15 : 0.9);
+    this.atenuarRutas();
 
     this.inicioDibujo = activa ? performance.now() : null;
     if (cambioRuta) this.encuadrar();
   }
 
+  /** Dibuja un viaje de puerta a puerta y deja solo los buses de sus rutas. */
+  mostrarViaje(viaje: ViajeEnMapa | null): void {
+    if (!viaje && !this.viaje) return;
+    this.viaje = viaje;
+    this.fuente('viaje').setData({
+      type: 'FeatureCollection',
+      features: (viaje?.tramos ?? []).map(({ modo, linea, ruta }) => ({
+        type: 'Feature',
+        properties: { modo, color: this.rutas.find((r) => r.codigo === ruta)?.color ?? '' },
+        geometry: { type: 'LineString', coordinates: linea },
+      })),
+    });
+    this.atenuarRutas();
+    if (viaje) this.encuadrar();
+  }
+
+  /** Marcas HTML: se pueden tocar, enfocar con teclado y leer con lector de pantalla. */
+  marcar(marcas: Marca[]): void {
+    for (const marca of this.marcas) marca.remove();
+    this.marcas = marcas.map(({ coordenada, clase, texto, nombre, alTocar }) => {
+      const elemento = document.createElement(alTocar ? 'button' : 'div');
+      elemento.className = `marca ${clase}`;
+      elemento.textContent = texto;
+      elemento.setAttribute('aria-label', nombre);
+      if (alTocar) elemento.addEventListener('click', alTocar);
+      else elemento.setAttribute('role', 'img');
+      return new Marker({ element: elemento, anchor: 'bottom' })
+        .setLngLat(coordenada)
+        .addTo(this.mapa);
+    });
+  }
+
+  escoger(escogiendo: boolean): void {
+    this.escogiendo = escogiendo;
+    this.mapa.getCanvas().style.cursor = escogiendo ? 'crosshair' : '';
+  }
+
+  private atenuarRutas(): void {
+    const [linea, borde] = this.viaje ? [0, 0] : this.activa ? [0.22, 0.15] : [1, 0.9];
+    this.mapa.setPaintProperty('rutas', 'line-opacity', linea);
+    this.mapa.setPaintProperty('rutas-borde', 'line-opacity', borde);
+  }
+
   encuadrar(): void {
     const limites = new LngLatBounds();
-    for (const ruta of this.activa ? [this.activa] : this.rutas) {
-      for (const punto of ruta.ida.coordenadas) limites.extend(punto);
+    const lineas = this.viaje
+      ? this.viaje.tramos.map((tramo) => tramo.linea)
+      : (this.activa ? [this.activa] : this.rutas).map((ruta) => ruta.ida.coordenadas);
+    const puntos = lineas.flat();
+    if (this.viaje || this.activa) for (const punto of puntos) limites.extend(punto);
+    else {
+      // Una ruta larga a una vereda no debe alejar toda la ciudad: se encuadra el 94 % central.
+      const [lon, lat] = [0, 1].map((eje) => puntos.map((p) => p[eje]!).sort((a, b) => a - b));
+      for (const parte of [0.03, 0.97]) {
+        const i = Math.floor(puntos.length * parte);
+        limites.extend([lon![i]!, lat![i]!]);
+      }
     }
     // Tunja es alargada: se gira para aprovechar el lado largo de la pantalla.
     const bearing = this.pantallaChica.matches ? 14 : -28;
@@ -272,6 +343,11 @@ export class Escena {
     this.mapa.remove();
   }
 
+  private seVe(codigo: string): boolean {
+    if (this.viaje) return this.viaje.tramos.some((tramo) => tramo.ruta === codigo);
+    return !this.activa || this.activa.codigo === codigo;
+  }
+
   private fuente(id: string): GeoJSONSource {
     return this.mapa.getSource(id) as GeoJSONSource;
   }
@@ -286,7 +362,7 @@ export class Escena {
     return this.pantallaChica.matches
       ? {
           top: 80,
-          bottom: Math.round(innerHeight * (this.activa ? 0.5 : 0.22)),
+          bottom: Math.round(innerHeight * 0.52),
           left: 24,
           right: 24,
         }
@@ -311,7 +387,7 @@ export class Escena {
 
     for (const flota of this.flotas) {
       const { recorrido, avances } = flota;
-      const meta = !this.activa || this.activa.codigo === flota.codigo ? 1 : 0;
+      const meta = this.seVe(flota.codigo) ? 1 : 0;
       if (Math.abs(meta - flota.presencia) > 0.005) {
         flota.presencia += (meta - flota.presencia) * Math.min(1, segundos * 6);
         cambio = true;

@@ -1,12 +1,17 @@
-// MapLibre carga su worker como archivo aparte; se sirve desde el propio dominio.
+// Copia a public/ lo que se sirve tal cual: el worker de MapLibre y los sitios del buscador.
 import { cp, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const origen = dirname(fileURLToPath(import.meta.resolve('maplibre-gl')));
-const destino = join(dirname(fileURLToPath(import.meta.url)), 'public', 'maplibre');
+const maplibre = dirname(fileURLToPath(import.meta.resolve('maplibre-gl')));
+const web = dirname(fileURLToPath(import.meta.url));
 
-await mkdir(destino, { recursive: true });
-for (const archivo of ['maplibre-gl-worker.mjs', 'maplibre-gl-shared.mjs']) {
-  await cp(join(origen, archivo), join(destino, archivo));
+for (const [origen, destino] of [
+  [join(maplibre, 'maplibre-gl-worker.mjs'), 'maplibre/maplibre-gl-worker.mjs'],
+  [join(maplibre, 'maplibre-gl-shared.mjs'), 'maplibre/maplibre-gl-shared.mjs'],
+  [join(web, '../../data/ciudad/sitios.json'), 'datos/sitios.json'],
+]) {
+  const archivo = join(web, 'public', destino);
+  await mkdir(dirname(archivo), { recursive: true });
+  await cp(origen, archivo);
 }
