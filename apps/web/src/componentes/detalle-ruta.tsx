@@ -1,41 +1,19 @@
 import type { Coordenada } from '@/lib/recorrido';
-import type { HorarioVista, RutaVista, Sentido } from '@/lib/tipos';
+import type { RedDeRutas, RutaVista, Sentido } from '@/lib/tipos';
 
 interface Props {
   ruta: RutaVista;
+  horario: RedDeRutas['horario'];
   sentido: Sentido;
   alCambiarSentido: (sentido: Sentido) => void;
   alVerPunto: (coordenada: Coordenada) => void;
 }
 
-function Horario({ dias, horario }: { dias: string; horario: HorarioVista | null }) {
-  return (
-    <div>
-      <dt className="text-xs text-tenue">{dias}</dt>
-      {horario ? (
-        <dd className="tabular-nums">
-          <span className="block text-lg leading-tight font-bold">
-            Cada {horario.frecuenciaMin} min
-          </span>
-          <span className="text-sm">
-            {horario.inicio} a {horario.fin}
-          </span>
-        </dd>
-      ) : (
-        <dd className="text-sm font-semibold">Sin servicio reportado</dd>
-      )}
-    </div>
-  );
-}
-
-export function DetalleRuta({ ruta, sentido, alCambiarSentido, alVerPunto }: Props) {
-  const { puntos, distanciaKm } = ruta[sentido];
+export function DetalleRuta({ ruta, horario, sentido, alCambiarSentido, alVerPunto }: Props) {
+  const { pasos, distanciaKm, duracionMin } = ruta[sentido];
 
   return (
-    <article
-      aria-label={`Ruta ${ruta.codigo}`}
-      className="papel entrar pointer-events-auto mx-4 min-h-0 overflow-y-auto rounded-2xl p-5 md:mx-0 md:shrink-0 md:overflow-visible"
-    >
+    <div className="entrar">
       <div role="group" aria-label="Sentido" className="grid grid-cols-2 gap-1.5">
         {(['ida', 'vuelta'] as const).map((opcion) => (
           <button
@@ -46,46 +24,63 @@ export function DetalleRuta({ ruta, sentido, alCambiarSentido, alVerPunto }: Pro
             className="rounded-lg border-2 border-borde px-3 py-2 text-left text-sm leading-tight font-semibold aria-pressed:border-tinta"
           >
             <span className="block text-xs font-normal text-tenue">Hacia</span>
-            {ruta[opcion].puntos.at(-1)?.nombre}
+            {ruta[opcion].destino}
           </button>
         ))}
       </div>
 
-      <ol key={sentido} className="relative mt-5">
+      <dl className="mt-4 grid grid-cols-2 gap-4">
+        <div>
+          <dt className="text-xs text-tenue">Pasa cada</dt>
+          <dd className="text-lg leading-tight font-bold tabular-nums">
+            {ruta.frecuenciaMin.join(' a ')} min
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs text-tenue">Salidas</dt>
+          <dd className="text-lg leading-tight font-bold tabular-nums">
+            {horario.inicio} a {horario.fin}
+          </dd>
+        </div>
+      </dl>
+      <p className="mt-2 text-[0.8rem] leading-snug text-tenue">
+        Frecuencia entre semana. Sábados, domingos y festivos puede tardar más.
+      </p>
+
+      <ol key={sentido} className="relative mt-4">
         <span
           aria-hidden
           className="absolute top-4 bottom-4 left-[7px] w-1.5 rounded-full"
           style={{ background: ruta.color }}
         />
-        {puntos.map(({ nombre, coordenada }, i) => (
-          <li key={nombre} className="entrar" style={{ animationDelay: `${i * 70}ms` }}>
-            <button
-              type="button"
-              onClick={() => alVerPunto(coordenada)}
-              className="group flex w-full items-center gap-4 py-1.5 text-left font-semibold"
-            >
-              <span
-                aria-hidden
-                className="relative size-5 shrink-0 rounded-full border-4 bg-papel transition-transform group-hover:scale-125"
-                style={{ borderColor: ruta.color }}
-              />
-              <span className="decoration-2 underline-offset-4 group-hover:underline">
-                {nombre}
-              </span>
-            </button>
-          </li>
-        ))}
+        {pasos.map(({ nombre, esLugar, coordenada }, i) => {
+          const destacado = esLugar || i === 0 || i === pasos.length - 1;
+          return (
+            <li key={i} className="entrar" style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
+              <button
+                type="button"
+                onClick={() => alVerPunto(coordenada)}
+                className={`group flex w-full items-center gap-4 py-1 text-left ${destacado ? 'font-semibold' : 'text-sm text-tenue'}`}
+              >
+                <span aria-hidden className="grid size-5 shrink-0 place-items-center">
+                  <span
+                    className={`relative rounded-full bg-papel transition-transform group-hover:scale-125 ${destacado ? 'size-5 border-4' : 'size-2'}`}
+                    style={{ borderColor: ruta.color }}
+                  />
+                </span>
+                <span className="decoration-2 underline-offset-4 group-hover:underline">
+                  {nombre}
+                </span>
+              </button>
+            </li>
+          );
+        })}
       </ol>
 
-      <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-borde pt-4">
-        <Horario dias="Lunes a sábado" horario={ruta.lunesASabado} />
-        <Horario dias="Domingos y festivos" horario={ruta.domingosYFestivos} />
-      </dl>
-
-      <p className="mt-4 text-[0.8rem] leading-snug text-tenue">
-        Unos {ruta.tiempoADestinoMin} minutos y {distanciaKm.toLocaleString('es-CO')} km de punta a
-        punta. Recorrido estimado con datos de la Alcaldía de 2022: confírmalo antes de viajar.
+      <p className="mt-4 border-t border-borde pt-3 text-[0.8rem] leading-snug text-tenue">
+        Unos {duracionMin} minutos y {distanciaKm.toLocaleString('es-CO')} km de punta a punta.
+        Recorrido estimado a partir de las calles que nombra el Decreto 0086 de 2026: puede variar.
       </p>
-    </article>
+    </div>
   );
 }

@@ -11,8 +11,9 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "npm run dev -w @movilidad/web",
-    "build": "npm run build -w @movilidad/web",
+    "dev": "npm run preparar -w @movilidad/web && node arrancar.mjs dev",
+    "demo": "npm run build && node arrancar.mjs demo",
+    "build": "npm run build --workspaces --if-present",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

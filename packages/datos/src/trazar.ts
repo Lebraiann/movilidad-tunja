@@ -1,115 +1,66 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { setTimeout as esperar } from 'node:timers/promises';
 import {
-  ARCHIVO_AJUSTES,
-  ARCHIVO_BORRADORES,
-  ARCHIVO_LIMPIO,
+  ARCHIVO_DECRETO,
   ARCHIVO_LUGARES,
-  ARCHIVO_PENDIENTES,
+  ARCHIVO_NOMBRES,
+  ARCHIVO_RED,
+  ARCHIVO_REVISION,
   ARCHIVO_TRAZADOS,
 } from './archivos.ts';
-import type { Ruta } from './limpiar.ts';
-import {
-  ajustesSchema,
-  desviacionPct,
-  lugaresSchema,
-  motivosDeRevision,
-  respuestaOsrmSchema,
-  urlOsrm,
-  type Lugar,
-} from './trazado.ts';
+import { decretoSchema, lugaresSchema, nombresSchema } from './decreto.ts';
+import { elegirOpcion } from './elegir.ts';
+import { construirRed, redSchema } from './red-vial.ts';
+import { seguirCalles } from './seguir-calles.ts';
 
-const SERVIDOR = process.env['OSRM_URL'] ?? 'https://router.project-osrm.org';
-const PAUSA_MS = 1000;
-const INTENTOS = 5;
+const DESVIOS_M = [400, 700, 1000, 1500, 2000, 3000, 5000];
 
 const leer = async (archivo: URL) => JSON.parse(await readFile(archivo, 'utf8'));
-const rutas: Ruta[] = await leer(ARCHIVO_LIMPIO);
+const { rutas } = decretoSchema.parse(await leer(ARCHIVO_DECRETO));
 const lugares = lugaresSchema.parse(await leer(ARCHIVO_LUGARES));
-const ajustes = ajustesSchema.parse(await leer(ARCHIVO_AJUSTES));
+const nombres = nombresSchema.parse(await leer(ARCHIVO_NOMBRES));
+const red = construirRed(redSchema.parse(await leer(ARCHIVO_RED)));
 
-/** Va en serie y con pausas, para no cargar el servidor público de demostración. */
-async function consultarOsrm(puntos: Lugar[]) {
-  for (let intento = 1; ; intento++) {
-    await esperar(PAUSA_MS * intento);
-    try {
-      const respuesta = await fetch(urlOsrm(SERVIDOR, puntos), {
-        signal: AbortSignal.timeout(20_000),
-      });
-      if (!respuesta.ok) throw new Error(`OSRM respondió ${respuesta.status}`);
-      return respuestaOsrmSchema.parse(await respuesta.json());
-    } catch (error) {
-      if (intento === INTENTOS) throw error;
-    }
-  }
-}
-
-async function trazar(codigo: string, sentido: 'ida' | 'vuelta', nombres: string[]) {
-  const { routes, waypoints } = await consultarOsrm(nombres.map((nombre) => lugares[nombre]!));
-  const { distance, geometry, legs } = routes[0]!;
-  const circunvalarKm =
-    legs
-      .flatMap((leg) => leg.steps)
-      .filter((step) => step.name.startsWith('Avenida Circunvalar'))
-      .reduce((suma, step) => suma + step.distance, 0) / 1000;
-
-  return {
-    km: distance / 1000,
-    circunvalarKm,
-    lejosDeVia: nombres.filter((_, i) => waypoints[i]!.distance > 80),
-    feature: {
+const features = [];
+const revision = [];
+for (const ruta of rutas) {
+  const opciones = DESVIOS_M.map((desvio) => {
+    const ida = seguirCalles(red, ruta.ida, lugares, nombres, desvio);
+    const vuelta = seguirCalles(red, ruta.vuelta, lugares, nombres, desvio);
+    return {
+      ida,
+      vuelta,
+      desviacionPct: Math.round(((ida.km + vuelta.km) / ruta.longitudKm - 1) * 1000) / 10,
+      cobertura: Math.min(ida.cobertura, vuelta.cobertura),
+    };
+  });
+  const { opcion, aceptada } = elegirOpcion(opciones);
+  revision.push({
+    codigo: ruta.codigo,
+    aceptada,
+    desviacionPct: opcion.desviacionPct,
+    coberturaPct: Math.round(opcion.cobertura * 100),
+    ida: { omitidos: opcion.ida.omitidos, sinUbicar: opcion.ida.sinUbicar },
+    vuelta: { omitidos: opcion.vuelta.omitidos, sinUbicar: opcion.vuelta.sinUbicar },
+  });
+  console.log(
+    `${ruta.codigo}: ${aceptada ? 'aceptada' : 'pendiente'}, ${opcion.desviacionPct} % de distancia, ${Math.round(opcion.cobertura * 100)} % de calles`,
+  );
+  for (const sentido of ['ida', 'vuelta'] as const) {
+    const { coordenadas, km, recorridos } = opcion[sentido];
+    features.push({
       type: 'Feature',
       properties: {
-        codigo,
+        codigo: ruta.codigo,
         sentido,
-        distanciaKm: Math.round(distance / 10) / 100,
-        puntos: nombres,
+        aceptada,
+        distanciaKm: Math.round(km * 100) / 100,
+        pasos: recorridos,
       },
-      geometry,
-    },
-  };
+      geometry: { type: 'LineString', coordinates: coordenadas },
+    });
+  }
 }
 
-const trazados = [];
-const borradores = [];
-const pendientes = [];
-
-for (const ruta of rutas) {
-  const { codigo } = ruta;
-  const { ida, vuelta } = ajustes[codigo] ?? { ida: ruta.ida.puntos, vuelta: ruta.vuelta.puntos };
-
-  const sinUbicar = [...new Set([...ida, ...vuelta])].filter((n) => !Object.hasOwn(lugares, n));
-  if (sinUbicar.length > 0) {
-    pendientes.push({ codigo, motivos: sinUbicar.map((nombre) => `sin ubicar: ${nombre}`) });
-    console.log(`${codigo}: pendiente, sin ubicar ${sinUbicar.join(', ')}`);
-    continue;
-  }
-
-  const sentidos = [await trazar(codigo, 'ida', ida), await trazar(codigo, 'vuelta', vuelta)];
-  const features = sentidos.map((s) => s.feature);
-  const desviacion = desviacionPct(
-    sentidos.reduce((suma, s) => suma + s.km, 0),
-    ruta.distanciaKm,
-  );
-  const motivos = motivosDeRevision({
-    desviacion,
-    circunvalarKm: Math.max(...sentidos.map((s) => s.circunvalarKm)),
-    lejosDeVia: [...new Set(sentidos.flatMap((s) => s.lejosDeVia))],
-  });
-
-  if (motivos.length === 0) {
-    trazados.push(...features);
-  } else {
-    borradores.push(...features);
-    pendientes.push({ codigo, motivos });
-  }
-  console.log(`${codigo}: ${desviacion} % ${motivos.length ? motivos.join('; ') : 'estimado'}`);
-}
-
-const coleccion = (features: unknown[]) =>
-  JSON.stringify({ type: 'FeatureCollection', features }) + '\n';
-
-await writeFile(ARCHIVO_TRAZADOS, coleccion(trazados));
-await writeFile(ARCHIVO_BORRADORES, coleccion(borradores));
-await writeFile(ARCHIVO_PENDIENTES, JSON.stringify(pendientes, null, 2) + '\n');
-console.log(`${trazados.length / 2} rutas estimadas, ${pendientes.length} pendientes.`);
+await writeFile(ARCHIVO_TRAZADOS, JSON.stringify({ type: 'FeatureCollection', features }) + '\n');
+await writeFile(ARCHIVO_REVISION, JSON.stringify(revision, null, 2) + '\n');
+console.log(`${revision.filter((r) => r.aceptada).length} de ${rutas.length} rutas aceptadas.`);

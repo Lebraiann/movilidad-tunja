@@ -1,42 +1,266 @@
 {
-  "Altamira": { "lat": 5.544016, "lon": -73.369274, "origen": "barrios" },
-  "Antonia Santos": { "lat": 5.512022, "lon": -73.366871, "origen": "barrios" },
-  "Arboleda": { "lat": 5.572399, "lon": -73.332603, "origen": "barrios" },
-  "Asís": { "lat": 5.568107, "lon": -73.345392, "origen": "barrios" },
-  "Avenida Maldonado": { "lat": 5.5414, "lon": -73.3593, "rumboSur": 205, "origen": "osm" },
-  "Avenida Norte": { "lat": 5.5646, "lon": -73.3466, "rumboSur": 205, "origen": "osm" },
-  "Avenida Oriental": { "lat": 5.5238, "lon": -73.36277, "origen": "osm" },
-  "Avenida Universitaria": { "lat": 5.5565, "lon": -73.3455, "origen": "osm" },
-  "Barrio Santa Marta": { "lat": 5.515183, "lon": -73.355541, "origen": "barrios" },
-  "C.C. Viva": { "lat": 5.556998, "lon": -73.34629, "origen": "osm" },
-  "Centro": { "lat": 5.532325, "lon": -73.361635, "origen": "barrios" },
-  "Ciudad Jardín": { "lat": 5.501428, "lon": -73.364339, "origen": "barrios" },
-  "Cooservicios": { "lat": 5.516272, "lon": -73.358996, "origen": "barrios" },
-  "Escandinavo": { "lat": 5.524896, "lon": -73.374151, "origen": "barrios" },
-  "Estadio": { "lat": 5.54213, "lon": -73.35336, "origen": "osm" },
-  "Estancia del Roble": { "lat": 5.5607, "lon": -73.3545, "origen": "barrios" },
-  "Florida": { "lat": 5.514581, "lon": -73.367298, "origen": "barrios" },
-  "Glorieta del Gobernador": { "lat": 5.5418, "lon": -73.35028, "origen": "osm" },
-  "Green Hills": { "lat": 5.56943, "lon": -73.33163, "origen": "osm" },
-  "Juan de Castellanos": { "lat": 5.52455, "lon": -73.36523, "origen": "osm" },
-  "La Fuente": { "lat": 5.547433, "lon": -73.365068, "origen": "barrios" },
-  "Muiscas": { "lat": 5.570328, "lon": -73.339684, "origen": "barrios" },
-  "Muiscas (entrada)": { "lat": 5.570328, "lon": -73.339684, "origen": "barrios" },
-  "Nieves": { "lat": 5.5381, "lon": -73.359339, "origen": "barrios" },
-  "Paraíso": { "lat": 5.526417, "lon": -73.370562, "origen": "barrios" },
-  "Pirgua": { "lat": 5.575628, "lon": -73.320327, "origen": "barrios" },
-  "Prados de San Luis": { "lat": 5.53354, "lon": -73.34577, "origen": "osm" },
-  "Ramal Florencia": { "lat": 5.565526, "lon": -73.352571, "origen": "barrios" },
-  "Ramal Florida": { "lat": 5.514581, "lon": -73.367298, "origen": "barrios" },
-  "Ramal Sol de Oriente": { "lat": 5.514618, "lon": -73.364573, "origen": "barrios" },
-  "Retorno BTS, Vereda Barón Gallero (Sector San Antonio)": { "lat": 5.46827, "lon": -73.40223, "origen": "osm" },
-  "Retorno Green Hills": { "lat": 5.56943, "lon": -73.33163, "origen": "osm" },
-  "Runta": { "lat": 5.490578, "lon": -73.382664, "origen": "barrios" },
-  "San Francisco": { "lat": 5.508135, "lon": -73.367987, "origen": "barrios" },
-  "Santa Inés": { "lat": 5.549227, "lon": -73.350692, "origen": "barrios" },
-  "Terminal Antiguo": { "lat": 5.52845, "lon": -73.35946, "origen": "osm" },
-  "Terminal de Transporte": { "lat": 5.53088, "lon": -73.34496, "origen": "osm" },
-  "Triunfo": { "lat": 5.5126, "lon": -73.373701, "origen": "barrios" },
-  "Uniboyacá": { "lat": 5.56735, "lon": -73.33855, "origen": "osm" },
-  "Vía Moniquirá": { "lat": 5.56176, "lon": -73.35552, "origen": "osm" }
+  "barrio arboleda": {
+    "lat": 5.572399,
+    "lon": -73.332603,
+    "origen": "barrios",
+    "radio": 300
+  },
+  "sector las nieves": {
+    "lat": 5.53811,
+    "lon": -73.35979,
+    "radio": 120,
+    "origen": "osm"
+  },
+  "terminal de transporte": {
+    "lat": 5.53079,
+    "lon": -73.34515,
+    "radio": 200,
+    "origen": "osm"
+  },
+  "glorieta urb. monsenor baracaldo": {
+    "lat": 5.53201,
+    "lon": -73.34397,
+    "radio": 80,
+    "origen": "osm"
+  },
+  "sector los hongos": {
+    "lat": 5.5163,
+    "lon": -73.36856,
+    "radio": 80,
+    "origen": "osm"
+  },
+  "glorieta casa del gobernador": {
+    "lat": 5.54195,
+    "lon": -73.35032,
+    "radio": 80,
+    "origen": "osm"
+  },
+  "hospital san rafael": {
+    "lat": 5.54049,
+    "lon": -73.36122,
+    "radio": 120,
+    "origen": "osm"
+  },
+  "plaza simon bolivar": {
+    "lat": 5.53242,
+    "lon": -73.3616,
+    "radio": 120,
+    "origen": "osm"
+  },
+  "parque santander": {
+    "lat": 5.53619,
+    "lon": -73.36254,
+    "radio": 100,
+    "origen": "osm"
+  },
+  "estadio": {
+    "lat": 5.54213,
+    "lon": -73.35336,
+    "radio": 200,
+    "origen": "osm"
+  },
+  "uniboyaca": {
+    "lat": 5.56735,
+    "lon": -73.33855,
+    "radio": 250,
+    "origen": "osm"
+  },
+  "cementerio jardines de la asuncion": {
+    "lat": 5.58249,
+    "lon": -73.33385,
+    "radio": 250,
+    "origen": "osm"
+  },
+  "puente de boyaca": {
+    "lat": 5.45056,
+    "lon": -73.43027,
+    "radio": 300,
+    "origen": "osm"
+  },
+  "sector puente de boyaca": {
+    "lat": 5.45056,
+    "lon": -73.43027,
+    "radio": 300,
+    "origen": "osm"
+  },
+  "retorno sector palo blanco, vereda puente de boyaca": {
+    "lat": 5.45481,
+    "lon": -73.44169,
+    "radio": 900,
+    "origen": "osm"
+  },
+  "colegio normal femenina": {
+    "lat": 5.55093,
+    "lon": -73.35422,
+    "radio": 250,
+    "origen": "osm"
+  },
+  "batallon simon bolivar": {
+    "lat": 5.53385,
+    "lon": -73.35186,
+    "radio": 300,
+    "origen": "osm"
+  },
+  "salon comunal 4a etapa barrio la fuente": {
+    "lat": 5.54847,
+    "lon": -73.36666,
+    "radio": 150,
+    "origen": "osm"
+  },
+  "salon comunal 4a etapa": {
+    "lat": 5.54847,
+    "lon": -73.36666,
+    "radio": 150,
+    "origen": "osm"
+  },
+  "barrio san francisco": {
+    "lat": 5.50912,
+    "lon": -73.36798,
+    "radio": 250,
+    "origen": "osm"
+  },
+  "barrio cooservicios": {
+    "lat": 5.51513,
+    "lon": -73.35993,
+    "radio": 250,
+    "origen": "osm"
+  },
+  "urb. santa ines": {
+    "lat": 5.54939,
+    "lon": -73.351,
+    "radio": 250,
+    "origen": "osm"
+  },
+  "barrio prados de san luis": {
+    "lat": 5.53354,
+    "lon": -73.34577,
+    "radio": 250,
+    "origen": "osm"
+  },
+  "barrio la fuente": {
+    "lat": 5.547433,
+    "lon": -73.365068,
+    "radio": 250,
+    "origen": "barrios"
+  },
+  "barrio mirador escandinavo": {
+    "lat": 5.524896,
+    "lon": -73.374151,
+    "origen": "barrios",
+    "radio": 250
+  },
+  "barrio paraiso": {
+    "lat": 5.526417,
+    "lon": -73.370562,
+    "radio": 250,
+    "origen": "barrios"
+  },
+  "urb. estancia del roble": {
+    "lat": 5.5607,
+    "lon": -73.3545,
+    "radio": 250,
+    "origen": "barrios"
+  },
+  "barrio santa marta": {
+    "lat": 5.515183,
+    "lon": -73.355541,
+    "origen": "barrios",
+    "radio": 250
+  },
+  "barrio el triunfo": {
+    "lat": 5.5126,
+    "lon": -73.373701,
+    "radio": 200,
+    "origen": "barrios"
+  },
+  "vereda runta": {
+    "lat": 5.490578,
+    "lon": -73.382664,
+    "radio": 900,
+    "origen": "barrios"
+  },
+  "barrio los muiscas": {
+    "lat": 5.570328,
+    "lon": -73.339684,
+    "radio": 300,
+    "origen": "barrios"
+  },
+  "barrio asis": {
+    "lat": 5.568107,
+    "lon": -73.345392,
+    "origen": "barrios",
+    "radio": 250
+  },
+  "barrio altamira": {
+    "lat": 5.544016,
+    "lon": -73.369274,
+    "origen": "barrios",
+    "radio": 250
+  },
+  "barrio el milagro": {
+    "lat": 5.537925579,
+    "lon": -73.36835742,
+    "radio": 250,
+    "origen": "barrios"
+  },
+  "barrio el dorado": {
+    "lat": 5.537694,
+    "lon": -73.349147,
+    "radio": 250,
+    "origen": "barrios"
+  },
+  "barrio curubal": {
+    "lat": 5.526823,
+    "lon": -73.349898,
+    "radio": 250,
+    "origen": "barrios"
+  },
+  "barrio el rodeo": {
+    "lat": 5.530582,
+    "lon": -73.356593,
+    "radio": 250,
+    "origen": "barrios"
+  },
+  "urb. la florida": {
+    "lat": 5.514581,
+    "lon": -73.367298,
+    "radio": 250,
+    "origen": "barrios"
+  },
+  "ciudadela sol de oriente": {
+    "lat": 5.514618,
+    "lon": -73.364573,
+    "radio": 250,
+    "origen": "barrios"
+  },
+  "urb. antonia santos": {
+    "lat": 5.512022,
+    "lon": -73.366871,
+    "radio": 200,
+    "origen": "barrios"
+  },
+  "urb. manantial del norte": {
+    "lat": 5.581262,
+    "lon": -73.337646,
+    "radio": 300,
+    "origen": "barrios"
+  },
+  "barrio santa rita": {
+    "lat": 5.565165509,
+    "lon": -73.34857188,
+    "radio": 250,
+    "origen": "barrios"
+  },
+  "sector florencia": {
+    "lat": 5.565526,
+    "lon": -73.352571,
+    "radio": 900,
+    "origen": "barrios"
+  },
+  "sector san lazaro": {
+    "lat": 5.54409,
+    "lon": -73.37271,
+    "radio": 250,
+    "origen": "osm"
+  }
 }

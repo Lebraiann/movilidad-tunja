@@ -4,12 +4,14 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./rutas": "./src/limpiar.ts"
+    "./decreto": "./src/decreto.ts",
+    "./cola": "./src/cola.ts",
+    "./mapa-ciudad": "./src/mapa-ciudad.ts"
   },
   "scripts": {
-    "descargar": "node src/descargar.ts",
-    "limpiar": "node src/generar.ts",
+    "descargar": "node src/descargar-osm.ts",
     "trazar": "node src/trazar.ts",
+    "ciudad": "node src/ciudad.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
