@@ -1,0 +1,35 @@
+{
+  "name": "@movilidad/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preparar": "node preparar.mjs",
+    "predev": "npm run -s preparar",
+    "dev": "next dev",
+    "prebuild": "npm run -s preparar",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@movilidad/datos": "*",
+    "@movilidad/shared": "*",
+    "maplibre-gl": "^6.23.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

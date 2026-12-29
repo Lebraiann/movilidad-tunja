@@ -11,6 +11,8 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev": "npm run dev -w @movilidad/web",
+    "build": "npm run build -w @movilidad/web",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -34,6 +36,7 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
