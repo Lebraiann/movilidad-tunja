@@ -15,6 +15,6 @@ describe('tarifaBus', () => {
   });
 
   it('cobra tarifa especial en festivos', () => {
-    expect(tarifaBus(new Date('2026-03-04T12:00:00-05:00'), true)).toBe(2700);
+    expect(tarifaBus(new Date('2026-05-01T12:00:00-05:00'))).toBe(2700);
   });
 });
