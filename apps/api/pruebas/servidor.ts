@@ -12,7 +12,16 @@ export interface Servidor {
 }
 
 export async function levantar(entorno: Record<string, string> = {}): Promise<Servidor> {
-  const app = await crearAplicacion(leerConfig({ BASE_LOCAL: '', ORIGENES: ORIGEN, ...entorno }));
+  const app = await crearAplicacion(
+    leerConfig({
+      BASE_LOCAL: '',
+      ORIGENES: ORIGEN,
+      // En integración continua las mismas pruebas corren contra PostgreSQL y Redis.
+      DATABASE_URL: process.env['PRUEBAS_DATABASE_URL'],
+      REDIS_URL: process.env['PRUEBAS_REDIS_URL'],
+      ...entorno,
+    }),
+  );
   await app.listen(0, '127.0.0.1');
   const { port } = app.getHttpServer().address() as AddressInfo;
   return { app, url: `http://127.0.0.1:${port}/api` };

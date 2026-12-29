@@ -12,6 +12,7 @@ import { Carpool } from './carpool/carpool.ts';
 import { CompartirController } from './compartir/compartir.controller.ts';
 import { Guardia } from './comun/guardia.ts';
 import { CONTADOR, ContadorEnMemoria, ContadorRedis } from './comun/limite.ts';
+import { soloDesdeLaWeb } from './comun/origen-web.ts';
 import { TiempoReal } from './comun/tiempo-real.ts';
 import { Tokens } from './comun/tokens.ts';
 import { CONFIG, type Config } from './config.ts';
@@ -69,9 +70,10 @@ export async function crearAplicacion(config: Config): Promise<NestExpressApplic
   );
 
   app.setGlobalPrefix('api');
-  app.set('trust proxy', config.proxies);
+  app.set('trust proxy', config.claveProxy ? 1 : config.proxies);
   app.disable('x-powered-by');
   app.use(helmet());
+  if (config.claveProxy) app.use(soloDesdeLaWeb(config.claveProxy));
   app.use(cookieParser());
   app.useBodyParser('json', { limit: '10kb' });
 

@@ -4,6 +4,10 @@ const esDesarrollo = process.env.NODE_ENV === 'development';
 
 /** La API se sirve bajo el mismo dominio: las cookies son propias y no hace falta CORS. */
 const API = process.env.API_URL ?? 'http://127.0.0.1:4000';
+// Sin esto el sitio se publicaría sin API, o sin poder registrarse, y la compilación no lo notaría.
+if (process.env.VERCEL_ENV === 'production')
+  for (const nombre of ['API_URL', 'CLAVE_PROXY', 'NEXT_PUBLIC_TURNSTILE_LLAVE'])
+    if (!process.env[nombre]) throw new Error(`Falta la variable ${nombre} en Vercel`);
 const TURNSTILE = process.env.NEXT_PUBLIC_TURNSTILE_LLAVE
   ? ' https://challenges.cloudflare.com'
   : '';

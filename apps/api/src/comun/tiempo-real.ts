@@ -4,6 +4,7 @@ import type { Reporte, Universidad } from '@movilidad/shared';
 import * as cookie from 'cookie';
 import { Server } from 'socket.io';
 import { CONFIG, type Config } from '../config.ts';
+import { vieneDeLaWeb } from './origen-web.ts';
 import { COOKIE_ACCESO, Tokens } from './tokens.ts';
 
 interface Eventos {
@@ -33,10 +34,11 @@ export class TiempoReal {
       addTrailingSlash: false,
       serveClient: false,
       maxHttpBufferSize: 1024,
-      allowRequest: ({ headers: { origin } }, responder) =>
+      allowRequest: ({ headers }, responder) =>
         responder(
           null,
-          (!origin || this.config.origenes.includes(origin)) &&
+          (!this.config.claveProxy || vieneDeLaWeb(headers, this.config.claveProxy)) &&
+            (!headers.origin || this.config.origenes.includes(headers.origin)) &&
             servidor.engine.clientsCount < MAX_CONEXIONES,
         ),
     });

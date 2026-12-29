@@ -23,3 +23,60 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm audit --audit-level=high
+
+  # Lo mismo que en producción: PostgreSQL y Redis reales, y la imagen que se despliega.
+  produccion:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_PASSWORD: solo-para-pruebas
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1" --health-interval 5s --health-timeout 3s
+          --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+    env:
+      PGPASSWORD: solo-para-pruebas
+      PRUEBAS_DATABASE_URL: postgres://dueno:solo-para-pruebas@127.0.0.1:5432/pruebas
+      PRUEBAS_REDIS_URL: redis://127.0.0.1:6379
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Preparar bases como las de Supabase, con un dueño que no es superusuario
+        run: |
+          psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres \
+            -c "create role dueno login createrole password 'solo-para-pruebas'" \
+            -c 'create database pruebas owner dueno' \
+            -c 'create database produccion owner dueno'
+          for base in pruebas produccion; do
+            psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d "$base" \
+              -c 'create schema extensions authorization dueno' \
+              -c 'create extension postgis schema extensions'
+          done
+      - run: npm run test -w @movilidad/api -- --no-file-parallelism
+      - run: docker build -f apps/api/Dockerfile -t api .
+      - name: Arrancar la imagen en modo producción
+        run: |
+          clave=$(openssl rand -hex 32)
+          docker run -d --name api --network host \
+            -e PORT=8080 -e ORIGENES=https://ejemplo.co -e CLAVE_PROXY="$clave" \
+            -e DATABASE_URL='postgres://dueno:solo-para-pruebas@127.0.0.1:5432/produccion?sslmode=disable' \
+            -e REDIS_URL="$PRUEBAS_REDIS_URL" -e JWT_SECRETO="$(openssl rand -hex 32)" \
+            -e RESEND_API_KEY=prueba -e CORREO_REMITENTE=prueba@ejemplo.co \
+            -e TURNSTILE_SECRETO=prueba api
+          curl -sS --retry 60 --retry-delay 2 --retry-all-errors --fail \
+            http://127.0.0.1:8080/api/salud || { docker logs api; exit 1; }
+          estado() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
+          rutas=http://127.0.0.1:8080/api/rutas
+          test "$(estado $rutas)" = 403
+          test "$(estado -H "X-Clave-Proxy: $clave" $rutas)" = 200

@@ -41,7 +41,11 @@ export class ContadorRedis implements Contador {
   private readonly redis: Redis;
 
   constructor(url: string) {
-    this.redis = new Redis(url, { maxRetriesPerRequest: 1 });
+    this.redis = new Redis(url, {
+      maxRetriesPerRequest: 1,
+      // La red privada de Railway puede resolver solo a IPv6.
+      family: 0,
+    });
     this.redis.on('error', (error) => console.error('Redis:', error.message));
   }
 
