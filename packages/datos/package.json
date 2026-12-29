@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "exports": {
+    "./rutas": "./src/limpiar.ts"
+  },
   "scripts": {
     "descargar": "node src/descargar.ts",
     "limpiar": "node src/generar.ts",

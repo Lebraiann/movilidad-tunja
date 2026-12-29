@@ -1,0 +1,188 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+:root {
+  color-scheme: light;
+  --suelo: #e4ebe2;
+  --papel: #fbfcf8;
+  --tinta: #17332c;
+  --tenue: #55695f;
+  --borde: #d3ddd2;
+  --sombra: 20 48 40;
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+  --suelo: #12211f;
+  --papel: #172a27;
+  --tinta: #e9f1ea;
+  --tenue: #a0b5aa;
+  --borde: #2c4540;
+  --sombra: 0 0 0;
+}
+
+@theme inline {
+  --color-suelo: var(--suelo);
+  --color-papel: var(--papel);
+  --color-tinta: var(--tinta);
+  --color-tenue: var(--tenue);
+  --color-borde: var(--borde);
+  --font-sans: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--suelo);
+    color: var(--tinta);
+    transition: background-color 500ms;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 2px;
+  }
+}
+
+.papel {
+  background: var(--papel);
+  box-shadow:
+    0 1px 2px rgb(var(--sombra) / 0.12),
+    0 12px 32px -8px rgb(var(--sombra) / 0.28);
+  transition:
+    background-color 500ms,
+    color 500ms;
+}
+
+/* Tabla de ruta: la placa que los buses llevan en el parabrisas. */
+.tabla {
+  background: var(--placa);
+  color: var(--placa-texto);
+  box-shadow:
+    inset 0 0 0 3px var(--placa),
+    inset 0 0 0 4.5px color-mix(in srgb, var(--placa-texto) 45%, transparent),
+    0 10px 24px -10px rgb(var(--sombra) / 0.55);
+  transform-origin: left center;
+  transition:
+    transform 450ms cubic-bezier(0.2, 1.4, 0.4, 1),
+    filter 300ms;
+  animation: colgar 700ms cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+}
+
+.tabla:hover {
+  transform: translateX(6px) rotate(-0.6deg);
+}
+
+.tabla[aria-pressed='true'] {
+  transform: translateX(10px) scale(1.02);
+}
+
+.tablas:has([aria-pressed='true']) .tabla[aria-pressed='false'] {
+  filter: saturate(0.6) brightness(0.94);
+}
+
+.tabla-codigo {
+  font-stretch: 125%;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+
+.tabla-destinos {
+  font-stretch: 78%;
+  font-weight: 700;
+}
+
+.panel,
+.tablas {
+  scrollbar-width: none;
+}
+
+.entrar {
+  animation: entrar 500ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.mapa {
+  opacity: 0;
+  transition: opacity 1200ms;
+}
+
+.mapa[data-listo='true'] {
+  opacity: 1;
+}
+
+.maplibregl-ctrl-group {
+  background: var(--papel) !important;
+  border-radius: 12px !important;
+}
+
+[data-tema='oscuro'] .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+
+.maplibregl-ctrl-group button + button {
+  border-color: var(--borde) !important;
+}
+
+[data-tema='oscuro'] .maplibregl-ctrl-attrib {
+  background: var(--papel);
+  color: var(--tenue);
+}
+
+[data-tema='oscuro'] .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+
+[data-tema='oscuro'] .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+
+@media (max-width: 767px) {
+  .maplibregl-ctrl-group button {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  /* El panel ocupa la parte baja; los créditos suben para seguir visibles. */
+  .maplibregl-ctrl-bottom-right {
+    top: 142px;
+    bottom: auto;
+  }
+
+  .tabla:hover,
+  .tabla[aria-pressed='true'] {
+    transform: none;
+  }
+}
+
+@keyframes colgar {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) rotate(-3deg);
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
