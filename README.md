@@ -41,6 +41,10 @@ En la demostración no se envían correos: el código de verificación aparece e
 
 Para usar otro puerto, define `PUERTO_WEB`. Las demás variables están en [.env.example](.env.example).
 
+## Despliegue
+
+La [guía de despliegue](docs/despliegue.md) explica cómo publicarla en Vercel, Railway y Supabase.
+
 ## Arquitectura
 
 ```mermaid
@@ -78,7 +82,7 @@ En la demostración, PostgreSQL corre embebido (PGlite) y los contadores de uso 
 - **Ubicación:** los avisos guardan una celda de unos 150 m, no el punto exacto. No hay historial de viajes. Al compartir un viaje, la llave va en el fragmento del enlace y nunca llega al servidor.
 - **Proceso:** escaneo de secretos en cada commit y auditoría de dependencias en integración continua.
 
-En producción, el servidor delante de la web debe sobrescribir `X-Forwarded-For`; si no, un cliente podría falsear su IP y evadir los límites.
+En producción, la API solo atiende a la web, mediante una clave compartida. El servidor delante de la web debe sobrescribir `X-Forwarded-For`, como hace Vercel; si no, un cliente podría falsear su IP y evadir los límites.
 
 ## Hoja de ruta
 

@@ -1,17 +1,38 @@
 /**
+ * Las tablas viven en su propio esquema: Supabase publica por HTTP las de public.
+ * Se fija en cada transacción porque un agrupador de conexiones no la conserva.
+ */
+export const RUTA_DE_BUSQUEDA = 'set local search_path = movilidad, public, extensions';
+
+/**
  * Se ejecuta en cada arranque y se puede repetir.
  * La aplicación trabaja con el rol movilidad_app, que no es dueño de las tablas: así las
  * políticas de fila se aplican siempre, aunque una consulta olvide filtrar.
  */
 export const ESQUEMA = `
-create extension if not exists postgis;
+begin;
+
+-- Supabase reserva el esquema extensions; en public, su API de datos expondría las tablas de PostGIS.
+do $$ begin
+  if exists (select from pg_namespace where nspname = 'extensions') then
+    create extension if not exists postgis schema extensions;
+  else
+    create extension if not exists postgis;
+  end if;
+end $$;
 
 do $$ begin
   if not exists (select from pg_roles where rolname = 'movilidad_app') then
     create role movilidad_app nologin;
   end if;
   execute format('grant movilidad_app to %I', current_user);
+  if exists (select from pg_namespace where nspname = 'extensions') then
+    grant usage on schema extensions to movilidad_app;
+  end if;
 end $$;
+
+create schema if not exists movilidad;
+${RUTA_DE_BUSQUEDA};
 
 create table if not exists carga (huella text primary key);
 -- Límite del municipio.
@@ -128,7 +149,7 @@ create or replace function en_zona(lon float8, lat float8) returns boolean langu
 create or replace function app_rol() returns text language sql stable
   as $$ select coalesce(nullif(current_setting('app.rol', true), ''), 'anonimo') $$;
 
-grant usage on schema public to movilidad_app;
+grant usage on schema movilidad to movilidad_app;
 grant select on zona, trazados, puntos, transbordos to movilidad_app;
 grant select, insert, update, delete on
   usuarios, codigos, sesiones, reportes, votos, viajes, solicitudes, compartidos to movilidad_app;
@@ -185,4 +206,6 @@ create policy pasajero_pide on solicitudes for insert
 drop policy if exists conductor on solicitudes;
 create policy conductor on solicitudes
   using (exists (select from viajes v where v.id = viaje and v.conductor = app_usuario()));
+
+commit;
 `;

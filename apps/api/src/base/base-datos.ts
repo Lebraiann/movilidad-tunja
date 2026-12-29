@@ -4,7 +4,7 @@ import { postgis } from '@electric-sql/pglite-postgis';
 import type { Rol } from '@movilidad/shared';
 import pg from 'pg';
 import type { Config } from '../config.ts';
-import { ESQUEMA } from './esquema.ts';
+import { ESQUEMA, RUTA_DE_BUSQUEDA } from './esquema.ts';
 
 export interface Consultor {
   consultar<T extends object = Record<string, unknown>>(
@@ -45,8 +45,14 @@ async function motorEmbebido(carpeta: string): Promise<Motor> {
   };
 }
 
-function motorPostgres(url: string): Motor {
-  const grupo = new pg.Pool({ connectionString: url, max: 10 });
+type Conexion = Pick<Config, 'baseUrl' | 'baseLocal' | 'baseCa' | 'baseTls'>;
+
+function motorPostgres({ baseUrl, baseCa, baseTls }: Conexion): Motor {
+  const grupo = new pg.Pool({
+    connectionString: baseUrl,
+    max: 10,
+    ...((baseCa || baseTls) && { ssl: { rejectUnauthorized: true, ca: baseCa } }),
+  });
   grupo.on('error', (error) => console.error('Conexión perdida con PostgreSQL:', error.message));
   return {
     async transaccion(tarea) {
@@ -74,8 +80,10 @@ function motorPostgres(url: string): Motor {
 export class BaseDatos {
   private constructor(private readonly motor: Motor) {}
 
-  static async abrir({ baseUrl, baseLocal }: Pick<Config, 'baseUrl' | 'baseLocal'>) {
-    const motor = baseUrl ? motorPostgres(baseUrl) : await motorEmbebido(baseLocal);
+  static async abrir(conexion: Conexion) {
+    const motor = conexion.baseUrl
+      ? motorPostgres(conexion)
+      : await motorEmbebido(conexion.baseLocal);
     await motor.ejecutar(ESQUEMA);
     return new BaseDatos(motor);
   }
@@ -83,6 +91,7 @@ export class BaseDatos {
   /** Transacción con los permisos de fila de quien hace la petición. */
   como<T>(contexto: Contexto, tarea: (consultor: Consultor) => Promise<T>): Promise<T> {
     return this.motor.transaccion(async (consultor) => {
+      await consultor.consultar(RUTA_DE_BUSQUEDA);
       await consultor.consultar('set local role movilidad_app');
       await consultor.consultar(
         `select set_config('app.rol', $1, true), set_config('app.usuario', $2, true)`,
@@ -94,7 +103,10 @@ export class BaseDatos {
 
   /** Como dueño del esquema. Solo para cargar datos al arrancar. */
   comoDueno<T>(tarea: (consultor: Consultor) => Promise<T>): Promise<T> {
-    return this.motor.transaccion(tarea);
+    return this.motor.transaccion(async (consultor) => {
+      await consultor.consultar(RUTA_DE_BUSQUEDA);
+      return tarea(consultor);
+    });
   }
 
   onModuleDestroy() {
