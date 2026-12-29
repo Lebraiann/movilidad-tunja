@@ -15,5 +15,17 @@ export default defineConfig([
   js.configs.recommended,
   tseslint.configs.recommended,
   { files: ['apps/web/**/*.{ts,tsx}'], ...reactHooks.configs.flat.recommended },
+  {
+    files: ['**/*.mjs'],
+    languageOptions: { globals: { process: 'readonly' } },
+  },
+  {
+    files: ['apps/web/public/sw.js'],
+    languageOptions: {
+      globals: Object.fromEntries(
+        ['self', 'caches', 'URL', 'Request', 'fetch'].map((nombre) => [nombre, 'readonly']),
+      ),
+    },
+  },
   prettier,
 ]);
