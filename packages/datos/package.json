@@ -6,6 +6,7 @@
   "scripts": {
     "descargar": "node src/descargar.ts",
     "limpiar": "node src/generar.ts",
+    "trazar": "node src/trazar.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
