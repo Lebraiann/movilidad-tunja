@@ -1,0 +1,7 @@
+{
+  "R1": {
+    "ida": ["Arboleda", "Avenida Norte", "Avenida Maldonado", "Terminal Antiguo", "Terminal de Transporte"],
+    "vuelta": ["Terminal de Transporte", "Terminal Antiguo", "Avenida Maldonado", "Avenida Norte", "Arboleda"],
+    "nota": "Paso por el centro confirmado por conocimiento local"
+  }
+}
