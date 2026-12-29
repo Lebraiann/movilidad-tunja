@@ -26,7 +26,7 @@ Previstas: NestJS, Next.js (PWA), PostgreSQL con PostGIS y Redis.
 ## Hoja de ruta
 
 - [x] Monorepo con linter, pruebas, escaneo de secretos e integración continua
-- [ ] Datos oficiales de rutas limpios y documentados
+- [x] Datos oficiales de rutas limpios y documentados
 - [ ] Trazado geográfico de rutas y conversión a GTFS
 - [ ] API con autenticación, límites de uso y planificador de viajes
 - [ ] PWA con mapa interactivo y modo sin conexión
@@ -51,4 +51,6 @@ Requiere Node.js 24 o superior y Docker.
 ## Estructura
 
 - `packages/shared`: tipos y lógica compartidos entre frontend y backend.
+- `packages/datos`: descarga y limpieza de las rutas de bus.
+- `data/`: datos crudos y limpios, con su [documentación](data/README.md).
 - `apps/`: aquí irán la API y la PWA.

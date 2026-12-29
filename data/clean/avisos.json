@@ -1,0 +1,67 @@
+[
+  {
+    "ruta": "R2",
+    "tipo": "vuelta-no-inversa",
+    "detalle": "IDA: Pinos de Oriente > San Francisco > Viaducto > Avenida Universitaria > Arboleda > Retorno Green Hills / VUELTA: Green Hills > Arboleda > Avenida Universitaria > Viaducto > San Francisco > Pinos de Oriente"
+  },
+  {
+    "ruta": "R2T",
+    "tipo": "vuelta-no-inversa",
+    "detalle": "IDA: Asís > Muiscas > Avenida Universitaria > C.C. Viva > Terminal de Transporte / VUELTA: La Fuente > Glorieta del Gobernador > Asís"
+  },
+  {
+    "ruta": "R5",
+    "tipo": "vuelta-no-inversa",
+    "detalle": "IDA: Green Hills > Muiscas > Retén Sur / VUELTA: Retén Sur > Green Hills > Muiscas"
+  },
+  {
+    "ruta": "R8",
+    "tipo": "vuelta-no-inversa",
+    "detalle": "IDA: Cooservicios > La Fuente / VUELTA: La Fuente > Centro > Terminal Antiguo > Cooservicios"
+  },
+  {
+    "ruta": "R8AF",
+    "tipo": "dominical-termina-despues",
+    "detalle": "Domingo 21:18, lunes a sábado 20:54"
+  },
+  {
+    "ruta": "R8AT",
+    "tipo": "sin-dominical",
+    "detalle": "La fuente no reporta servicio en domingos y festivos"
+  },
+  {
+    "ruta": "R10",
+    "tipo": "sin-dominical",
+    "detalle": "La fuente no reporta servicio en domingos y festivos"
+  },
+  {
+    "ruta": "R12",
+    "tipo": "punto-desconocido",
+    "detalle": "VUELTA: \"Muiscas Runta\""
+  },
+  {
+    "ruta": "R12",
+    "tipo": "vuelta-no-inversa",
+    "detalle": "IDA: Runta > Avenida Oriental > Nieves > Avenida Norte > Muiscas / VUELTA: Muiscas Runta > Avenida Norte > Nieves > Avenida Oriental"
+  },
+  {
+    "ruta": "R15A",
+    "tipo": "vuelta-no-inversa",
+    "detalle": "IDA: Muiscas > Avenida Norte > Antonia Santos > Ramal Sol de Oriente / VUELTA: Muiscas > Avenida Norte > Antonia Santos > Ramal Sol de Oriente"
+  },
+  {
+    "ruta": "R16",
+    "tipo": "dominical-termina-despues",
+    "detalle": "Domingo 22:02, lunes a sábado 21:58"
+  },
+  {
+    "ruta": "R17",
+    "tipo": "sin-dominical",
+    "detalle": "La fuente no reporta servicio en domingos y festivos"
+  },
+  {
+    "ruta": "R21",
+    "tipo": "dominical-termina-despues",
+    "detalle": "Domingo 21:59, lunes a sábado 21:58"
+  }
+]
