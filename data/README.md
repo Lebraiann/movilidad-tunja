@@ -36,22 +36,23 @@ npm run limpiar -w @movilidad/datos
 
 Los trazados son **estimaciones**, no recorridos oficiales. El dataset solo nombra puntos de paso, así que se ubican en el mapa y se unen por la red vial.
 
-- `trazados/puntos.json`: puntos por ruta y sentido, editables a mano. El campo `origen` indica de dónde sale cada uno; `supuesto` marca los que no figuran en el dataset de rutas.
-- `trazados/trazados.geojson`: resultado generado. GitHub lo muestra como mapa.
+| Archivo                       | Contenido                                          |
+| ----------------------------- | -------------------------------------------------- |
+| `trazados/lugares.json`       | Coordenadas de cada punto de paso y su origen      |
+| `trazados/ajustes.json`       | Recorridos corregidos con conocimiento local       |
+| `trazados/trazados.geojson`   | Rutas que pasan los controles                      |
+| `trazados/borradores.geojson` | Rutas trazadas con dudas: no usar en la aplicación |
+| `trazados/pendientes.json`    | Rutas por revisar y el motivo                      |
 
-```sh
-npm run trazar -w @movilidad/datos
-```
+Los tres últimos se generan con `npm run trazar -w @movilidad/datos`. GitHub muestra los `.geojson` como mapa.
 
-El comando falla si ida y vuelta juntas se alejan más de 10 % de la distancia oficial.
+Una ruta queda pendiente si falta ubicar un punto, si ida y vuelta se alejan más de 10 % de la distancia oficial, o si usa más de 1 km de la Avenida Circunvalar. Esa vía es una variante que el calculador prefiere por rápida y no por ser el recorrido del bus.
 
-| Ruta | Trazado  | Oficial | Supuestos                                 |
-| ---- | -------- | ------- | ----------------------------------------- |
-| R1   | 23,01 km | 23,2 km | Pasa por Av. Maldonado y Terminal Antiguo |
+**Estado:** 3 rutas estimadas (R1, R3 y R4) y 23 pendientes. Pasar los controles no demuestra que el recorrido sea exacto. En R1, el paso por el centro está confirmado por conocimiento local.
 
-Para R1, unir solo los puntos del dataset da unos 16 km. Pasar por el centro explica la diferencia, pero coincidir en distancia no demuestra que ese sea el recorrido real.
+Para corregir una ruta, agrega sus lugares a `lugares.json` y el orden de paso a `ajustes.json`.
 
 Fuentes:
 
-- Red vial: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), licencia ODbL, que aplica a `trazados.geojson`. Rutas calculadas con [OSRM](https://project-osrm.org/).
+- Red vial y lugares: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), licencia ODbL, que aplica a los `.geojson`. Rutas calculadas con [OSRM](https://project-osrm.org/).
 - Centros de barrio: [Información Barrios y veredas de Tunja](https://www.datos.gov.co/d/4ryc-k7fx), Alcaldía de Tunja, CC BY-SA 4.0.

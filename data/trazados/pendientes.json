@@ -1,0 +1,143 @@
+[
+  {
+    "codigo": "R2",
+    "motivos": [
+      "sin ubicar: Pinos de Oriente",
+      "sin ubicar: Viaducto"
+    ]
+  },
+  {
+    "codigo": "R2T",
+    "motivos": [
+      "distancia -59.6 % frente a la oficial"
+    ]
+  },
+  {
+    "codigo": "R4A",
+    "motivos": [
+      "distancia -17.1 % frente a la oficial"
+    ]
+  },
+  {
+    "codigo": "R5",
+    "motivos": [
+      "sin ubicar: Retén Sur"
+    ]
+  },
+  {
+    "codigo": "R6",
+    "motivos": [
+      "sin ubicar: Retén Sur"
+    ]
+  },
+  {
+    "codigo": "R7",
+    "motivos": [
+      "distancia -16.9 % frente a la oficial"
+    ]
+  },
+  {
+    "codigo": "R8",
+    "motivos": [
+      "distancia -52 % frente a la oficial"
+    ]
+  },
+  {
+    "codigo": "R8AF",
+    "motivos": [
+      "distancia +12.9 % frente a la oficial",
+      "usa 2.2 km de la Avenida Circunvalar"
+    ]
+  },
+  {
+    "codigo": "R8AT",
+    "motivos": [
+      "usa 2.2 km de la Avenida Circunvalar"
+    ]
+  },
+  {
+    "codigo": "R9",
+    "motivos": [
+      "distancia -34.7 % frente a la oficial"
+    ]
+  },
+  {
+    "codigo": "R10",
+    "motivos": [
+      "distancia -12.4 % frente a la oficial"
+    ]
+  },
+  {
+    "codigo": "R11",
+    "motivos": [
+      "sin ubicar: Viaducto"
+    ]
+  },
+  {
+    "codigo": "R12",
+    "motivos": [
+      "sin ubicar: Muiscas Runta"
+    ]
+  },
+  {
+    "codigo": "R13",
+    "motivos": [
+      "sin ubicar: Límite Perímetro Tunja (Sector El Lago)"
+    ]
+  },
+  {
+    "codigo": "R14",
+    "motivos": [
+      "sin ubicar: Viaducto"
+    ]
+  },
+  {
+    "codigo": "R15",
+    "motivos": [
+      "usa 1.9 km de la Avenida Circunvalar"
+    ]
+  },
+  {
+    "codigo": "R15A",
+    "motivos": [
+      "distancia -21 % frente a la oficial"
+    ]
+  },
+  {
+    "codigo": "R16",
+    "motivos": [
+      "distancia -17.4 % frente a la oficial"
+    ]
+  },
+  {
+    "codigo": "R17",
+    "motivos": [
+      "distancia -25.9 % frente a la oficial"
+    ]
+  },
+  {
+    "codigo": "R18",
+    "motivos": [
+      "sin ubicar: Límite Perímetro Tunja (Sector El Lago)"
+    ]
+  },
+  {
+    "codigo": "R19",
+    "motivos": [
+      "sin ubicar: Límite Perímetro Tunja"
+    ]
+  },
+  {
+    "codigo": "R20",
+    "motivos": [
+      "distancia +14.7 % frente a la oficial",
+      "usa 7.9 km de la Avenida Circunvalar"
+    ]
+  },
+  {
+    "codigo": "R21",
+    "motivos": [
+      "sin ubicar: Retén Sur"
+    ]
+  }
+]
